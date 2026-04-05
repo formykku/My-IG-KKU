@@ -46,29 +46,25 @@
   </div>
 
   <script type="module">
-    // 1. นำเข้าเครื่องมือจาก Firebase
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    import { getAuth, signInWithRedirect, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
     import { getFirestore, collection, addDoc, getDocs, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
-    // 🔴🔴🔴 สำคัญมาก! ลบข้อมูลตรงนี้ออก แล้วเอา Config ของคุณจาก Firebase มาวางทับ 🔴🔴🔴
+    // ผมใส่ API Key ของคุณที่อยู่ในรูปให้เรียบร้อยแล้วครับ!
     const firebaseConfig = {
-      apiKey: "ใส่_API_KEY_ของคุณตรงนี้",
-      authDomain: "ชื่อโปรเจกต์ของคุณ.firebaseapp.com",
-      projectId: "ชื่อโปรเจกต์ของคุณ",
-      storageBucket: "ชื่อโปรเจกต์ของคุณ.appspot.com",
-      messagingSenderId: "ใส่ตัวเลขของคุณ",
-      appId: "ใส่_APP_ID_ของคุณ"
+      apiKey: "AIzaSyB8u2CP6CHXMrpypCW1TJTzvtcT6BL6QfU",
+      authDomain: "my-ig-kku.firebaseapp.com",
+      projectId: "my-ig-kku",
+      storageBucket: "my-ig-kku.appspot.com",
+      messagingSenderId: "390736854775",
+      appId: "1:390736854775:web:c4dab9c24de54a51ba1df2"
     };
-    // 🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴
 
-    // เริ่มเปิดระบบ
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    // จับคู่หน้าตาเว็บกับโค้ด
     const loginSection = document.getElementById('login-section');
     const appSection = document.getElementById('app-section');
     const googleLoginBtn = document.getElementById('googleLoginBtn');
@@ -80,38 +76,33 @@
 
     let currentUser = null;
 
-    // เช็คว่าผู้ใช้ล็อกอินอยู่หรือเปล่า
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        // ล็อกอินแล้ว -> ซ่อนหน้าล็อกอิน โชว์หน้าหลัก
         currentUser = user;
         loginSection.classList.add('hidden');
         appSection.classList.remove('hidden');
         userInfo.innerHTML = `<img src="${user.photoURL}" class="profile-pic"> <b>สวัสดี, ${user.displayName}</b>`;
-        loadIGData(); // โหลดข้อมูลมาโชว์
+        loadIGData();
       } else {
-        // ยังไม่ล็อกอิน -> โชว์หน้าล็อกอิน ซ่อนหน้าหลัก
         currentUser = null;
         loginSection.classList.remove('hidden');
         appSection.classList.add('hidden');
       }
     });
 
-    // ปุ่มล็อกอิน Google
     googleLoginBtn.addEventListener('click', () => {
-      signInWithPopup(auth, provider).catch((error) => {
+      // เปลี่ยนเป็น Redirect เพื่อแก้ปัญหาจอดำบน iPad/iPhone แล้วครับ
+      signInWithRedirect(auth, provider).catch((error) => {
         alert("ล็อกอินไม่สำเร็จ: " + error.message);
       });
     });
 
-    // ปุ่มออกจากระบบ
     logoutBtn.addEventListener('click', () => {
       signOut(auth).then(() => {
         alert("ออกจากระบบแล้ว");
       });
     });
 
-    // ปุ่มบันทึกข้อมูล IG ลงฐานข้อมูล
     saveBtn.addEventListener('click', async () => {
       const igName = igInput.value.trim();
       if (igName === "") {
@@ -130,7 +121,7 @@
         alert("บันทึกข้อมูลเรียบร้อย!");
         igInput.value = "";
         saveBtn.innerText = "บันทึก IG";
-        loadIGData(); // รีเฟรชข้อมูลใหม่
+        loadIGData();
       } catch (e) {
         console.error("Error: ", e);
         alert("บันทึกไม่สำเร็จ ลองดูสิทธิ์ใน Database อีกทีครับ");
@@ -138,15 +129,13 @@
       }
     });
 
-    // ฟังก์ชันดึงข้อมูล IG จากฐานข้อมูลมาโชว์
     async function loadIGData() {
       igDisplay.innerHTML = "กำลังโหลดข้อมูล...";
       try {
-        // ดึงข้อมูลจาก collection ชื่อ 'instagrams'
         const q = query(collection(db, "instagrams"), orderBy("timestamp", "desc"));
         const querySnapshot = await getDocs(q);
         
-        igDisplay.innerHTML = ""; // ล้างข้อความกำลังโหลด
+        igDisplay.innerHTML = "";
         if (querySnapshot.empty) {
           igDisplay.innerHTML = "<p>ยังไม่มีใครลง IG เลย เป็นคนแรกสิ!</p>";
           return;
