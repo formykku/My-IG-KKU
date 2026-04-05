@@ -1,242 +1,169 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My IG KKU - ค้นหาเพื่อน มข.</title>
-    <style>
-        /* --- CSS การออกแบบ --- */
-        * { box-sizing: border-box; font-family: 'Kanit', sans-serif; margin: 0; padding: 0; }
-        body { background-color: #f0f2f5; color: #333; padding: 15px; }
-        .container { max-width: 500px; margin: 0 auto; background: white; border-radius: 20px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-        h1 { text-align: center; color: #a51931; font-size: 28px; margin-bottom: 5px; }
-        .subtitle { text-align: center; font-size: 14px; color: #666; margin-bottom: 20px; }
-        .view-badge { text-align: center; background: #fff1f2; color: #a51931; padding: 5px 15px; border-radius: 50px; font-size: 12px; font-weight: bold; margin-bottom: 20px; display: block; }
-        
-        .card { border: 1px solid #eee; padding: 15px; border-radius: 12px; margin-bottom: 15px; }
-        input, select, button { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px; outline: none; }
-        button { background-color: #a51931; color: white; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; }
-        button:active { transform: scale(0.98); }
-        button.secondary { background-color: #f0f0f0; color: #333; }
-        
-        .hidden { display: none; }
-        .label { font-size: 13px; font-weight: bold; color: #555; margin-bottom: 5px; display: block; }
-        
-        /* รายการผลลัพธ์ */
-        .ig-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid #f5f5f5; transition: 0.2s; }
-        .ig-item:last-child { border-bottom: none; }
-        .ig-item:hover { background: #fff9f9; }
-        .ig-name { font-weight: bold; color: #333; }
-        .ig-info { font-size: 12px; color: #888; }
-        .ig-link { color: #E1306C; text-decoration: none; font-weight: bold; font-size: 14px; border: 1px solid #E1306C; padding: 4px 10px; border-radius: 6px; }
-
-        /* Suggestion List */
-        .suggestion-box { max-height: 150px; overflow-y: auto; border: 1px solid #eee; border-radius: 8px; margin-top: -10px; margin-bottom: 10px; background: white; }
-        .suggestion-item { padding: 10px; font-size: 14px; cursor: pointer; border-bottom: 1px solid #f9f9f9; }
-        .suggestion-item:hover { background: #f0f0f0; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My IG KKU</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background-color: #f0f2f5; margin: 0; padding: 20px; }
+    h1 { color: #333; }
+    .container { max-width: 500px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    .hidden { display: none; }
+    button { padding: 10px 20px; font-size: 16px; border: none; border-radius: 5px; cursor: pointer; margin: 10px 0; width: 100%; font-weight: bold; }
+    .btn-google { background-color: #4285F4; color: white; }
+    .btn-save { background-color: #4CAF50; color: white; }
+    .btn-logout { background-color: #f44336; color: white; }
+    input { padding: 10px; width: 90%; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+    .ig-list { text-align: left; margin-top: 20px; }
+    .ig-item { background: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; border-radius: 5px; margin-bottom: 5px; }
+    .profile-pic { width: 50px; height: 50px; border-radius: 50%; vertical-align: middle; margin-right: 10px; }
+  </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>My IG KKU 🦖</h1>
-    <div class="subtitle">ตามหาไอจีเพื่อน มข. ทุกคณะ</div>
-    <div class="view-badge">👀 เข้าชมแล้ว <span id="viewCount">...</span> ครั้ง</div>
+  <div class="container">
+    <h1>📌 รวมไอจีเด็ก มข.</h1>
 
-    <div id="authSection" class="card">
-        <span class="label">ล็อกอินเพื่อลงทะเบียนไอจีของคุณ</span>
-        <input type="email" id="email" placeholder="อีเมล">
-        <input type="password" id="password" placeholder="รหัสผ่าน">
-        <button id="btnLogin">เข้าสู่ระบบ</button>
-        <button id="btnRegister" class="secondary">สมัครสมาชิก</button>
-        <p id="authMessage" style="color:red; font-size:12px; text-align:center;"></p>
+    <div id="login-section">
+      <p>กรุณาล็อกอินเพื่อดูและเพิ่มไอจี</p>
+      <button id="googleLoginBtn" class="btn-google">ล็อกอินด้วยบัญชี Google</button>
     </div>
 
-    <div id="addIgSection" class="card hidden">
-        <p style="font-size:14px; margin-bottom:10px;">👤 ยินดีต้อนรับ: <b id="userEmailDisplay"></b></p>
-        
-        <span class="label">เลือกคณะ:</span>
-        <select id="facultySelect"></select>
+    <div id="app-section" class="hidden">
+      <div id="user-info" style="margin-bottom: 20px;"></div>
+      
+      <h3>เพิ่ม IG ของคุณ</h3>
+      <input type="text" id="ig-input" placeholder="พิมพ์ชื่อ IG ของคุณที่นี่ (เช่น sivakorn_0233)">
+      <button id="saveBtn" class="btn-save">บันทึก IG</button>
 
-        <span class="label">พิมพ์ชื่อสาขา (จะมีตัวเลือกขึ้นมา):</span>
-        <input type="text" id="majorInput" placeholder="เช่น วิศวกรรมโยธา, การตลาด">
-        <div id="majorSuggestions" class="suggestion-box hidden"></div>
+      <h3>รายการ IG เพื่อนๆ</h3>
+      <div id="ig-display" class="ig-list">
+        <p>กำลังโหลดข้อมูล...</p>
+      </div>
 
-        <span class="label">ชื่อ Instagram (ไม่ต้องใส่ @):</span>
-        <input type="text" id="igUsername" placeholder="เช่น somchai_kku">
-
-        <button id="btnSaveIg">บันทึกข้อมูลของฉัน</button>
-        <button id="btnLogout" class="secondary">ออกจากระบบ</button>
+      <button id="logoutBtn" class="btn-logout" style="margin-top: 30px;">ออกจากระบบ</button>
     </div>
+  </div>
 
-    <div class="card">
-        <h3>🔍 ค้นหาเพื่อน</h3>
-        <p style="font-size: 12px; color: #888; margin-bottom: 10px;">พิมพ์แค่ "โยธา", "บัญชี", หรือชื่อคณะก็ได้ครับ</p>
-        <input type="text" id="searchInput" placeholder="พิมพ์คำค้นหาที่นี่...">
-        <div id="resultList">
-            </div>
-    </div>
-</div>
+  <script type="module">
+    // 1. นำเข้าเครื่องมือจาก Firebase
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, getDocs, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, collection, getDocs, increment } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
-
+    // 🔴🔴🔴 สำคัญมาก! ลบข้อมูลตรงนี้ออก แล้วเอา Config ของคุณจาก Firebase มาวางทับ 🔴🔴🔴
     const firebaseConfig = {
-      apiKey: "AIzaSyB8u2CP6CHXMrpypCW1TJTzvtcT6BL6QfU",
-      authDomain: "my-ig-kku.firebaseapp.com",
-      projectId: "my-ig-kku",
-      storageBucket: "my-ig-kku.firebasestorage.app",
-      messagingSenderId: "390736854775",
-      appId: "1:390736854775:web:c4dab9c24de54a51ba1df2",
-      measurementId: "G-4J4B91SB3D"
+      apiKey: "ใส่_API_KEY_ของคุณตรงนี้",
+      authDomain: "ชื่อโปรเจกต์ของคุณ.firebaseapp.com",
+      projectId: "ชื่อโปรเจกต์ของคุณ",
+      storageBucket: "ชื่อโปรเจกต์ของคุณ.appspot.com",
+      messagingSenderId: "ใส่ตัวเลขของคุณ",
+      appId: "ใส่_APP_ID_ของคุณ"
     };
+    // 🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴
 
+    // เริ่มเปิดระบบ
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
 
-    // --- ข้อมูลคณะและสาขา (อัปเดตครบทุกรูปแล้ว) ---
-    const kkuData = {
-        "คณะวิทยาศาสตร์": ["ชีววิทยา", "เคมี", "คณิตศาสตร์", "ฟิสิกส์", "วัสดุศาสตร์และนาโนเทคโนโลยี", "วิทยาศาสตร์แบตเตอรี่และพลังงานใหม่", "จุลชีววิทยา", "ชีวเคมี", "วิทยาศาสตร์สิ่งแวดล้อม", "สถิติและวิทยาการข้อมูล"],
-        "คณะวิศวกรรมศาสตร์": ["วิศวกรรมระบบอัตโนมัติ หุ่นยนต์ และปัญญาประดิษฐ์", "วิศวกรรมไฟฟ้า", "วิศวกรรมอิเล็กทรอนิกส์", "วิศวกรรมเครื่องกล", "วิศวกรรมเกษตร", "วิศวกรรมอุตสาหการ", "วิศวกรรมโยธา", "วิศวกรรมสิ่งแวดล้อม", "วิศวกรรมเคมี", "วิศวกรรมคอมพิวเตอร์", "วิศวกรรมโทรคมนาคม", "วิศวกรรมโลจิสติกส์", "วิศวกรรมสื่อดิจิทัล"],
-        "คณะมนุษยศาสตร์และสังคมศาสตร์": ["ภาษาอังกฤษ", "สารสนเทศศาสตร์", "ภาษาจีน", "ภาษาญี่ปุ่น", "ภาษาเกาหลี", "รัฐประศาสนศาสตร์", "สังคมวิทยาและมานุษยวิทยา", "พัฒนาสังคม", "ภาษาไทย", "ภาษาสเปน", "ภาษาเยอรมัน", "ภาษาฝรั่งเศส", "เอเชียตะวันออกเฉียงใต้ศึกษา"],
-        "คณะศึกษาศาสตร์": ["คณิตศาสตร์ศึกษา", "วิทยาศาสตร์ศึกษา", "การสอนภาษาไทย", "สังคมศึกษา", "ศิลปศึกษา", "พลศึกษา", "คอมพิวเตอร์ศึกษา", "ดนตรีศึกษา", "การสอนภาษาอังกฤษ", "การสอนภาษาจีน", "การสอนภาษาญี่ปุ่น"],
-        "คณะเกษตรศาสตร์": ["เศรษฐศาสตร์เกษตร", "การประมง", "กีฏวิทยา", "โรคพืชวิทยา", "ปฐพีศาสตร์", "พืชสวน", "พืชไร่", "สัตวศาสตร์", "เกษตรนวัตกรรม"],
-        "คณะพยาบาลศาสตร์": ["พยาบาลศาสตร์"],
-        "คณะแพทยศาสตร์": ["แพทยศาสตร์", "เวชนิทัศน์", "รังสีเทคนิค"],
-        "คณะเทคนิคการแพทย์": ["เทคนิคการแพทย์", "กายภาพบำบัด"],
-        "คณะสาธารณสุขศาสตร์": ["สาธารณสุขศาสตร์", "อนามัยสิ่งแวดล้อม", "อาชีวอนามัยและความปลอดภัย"],
-        "คณะทันตแพทยศาสตร์": ["ทันตแพทยศาสตร์"],
-        "คณะเภสัชศาสตร์": ["เภสัชศาสตร์ (หลักสูตรนานาชาติ)"],
-        "คณะเทคโนโลยี": ["เทคโนโลยีการอาหาร", "เทคโนโลยีธรณี", "ระบบการผลิตทางการเกษตร (หลักสูตรนานาชาติ)"],
-        "คณะสัตวแพทยศาสตร์": ["สัตวแพทยศาสตร์"],
-        "คณะสถาปัตยกรรมศาสตร์": ["สถาปัตยกรรมศาสตร์", "การออกแบบ"],
-        "คณะบริหารธุรกิจและการบัญชี": ["บริหารธุรกิจ (หลักสูตรนานาชาติ) - วิชาเอกการตลาด", "บริหารธุรกิจ (หลักสูตรนานาชาติ) - วิชาเอกผู้ประกอบการดิจิทัล", "บริหารธุรกิจ (หลักสูตรนานาชาติ) - วิชาเอกการจัดการธุรกิจบริการและการจัดงาน", "บัญชี", "การเงิน", "การจัดการผู้ประกอบการพาณิชย์และนวัตกรรม", "การจัดการธุรกิจบริการและอีเวนต์", "การตลาด"],
-        "คณะศิลปกรรมศาสตร์": ["ทัศนศิลป์", "การออกแบบนิเทศศิลป์", "ดนตรีและการแสดง - วิชาเอกดนตรีตะวันตก", "ดนตรีและการแสดง - วิชาเอกดนตรีไทย", "ดนตรีและการแสดง - วิชาเอกดนตรีพื้นเมือง", "ดนตรีและการแสดง - วิชาเอกการแสดง", "นาฏศิลป์"],
-        "คณะนิติศาสตร์": ["นิติศาสตร์"],
-        "วิทยาลัยการปกครองท้องถิ่น": ["รัฐประศาสนศาสตร์", "การจัดการงานตำรวจและกระบวนการยุติธรรม", "การจัดการเมืองและเทคโนโลยีเมือง"],
-        "วิทยาลัยนานาชาติ": ["บริหารธุรกิจ (หลักสูตรนานาชาติ) - วิชาเอกการตลาดระหว่างประเทศ", "บริหารธุรกิจ (หลักสูตรนานาชาติ) - วิชาเอกการเป็นผู้ประกอบการระหว่างประเทศและนวัตกรรม", "บริหารธุรกิจ (หลักสูตรนานาชาติ) - วิชาเอกธุรกิจระดับโลก", "นิเทศศาสตร์ (หลักสูตรนานาชาติ)", "เทคโนโลยีการสื่อสารสร้างสรรค์ (หลักสูตรนานาชาติ)", "การระหว่างประเทศ (หลักสูตรนานาชาติ)", "การจัดการการท่องเที่ยว (หลักสูตรนานาชาติ)"],
-        "คณะเศรษฐศาสตร์": ["เศรษฐศาสตร์"]
-    };
+    // จับคู่หน้าตาเว็บกับโค้ด
+    const loginSection = document.getElementById('login-section');
+    const appSection = document.getElementById('app-section');
+    const googleLoginBtn = document.getElementById('googleLoginBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const igInput = document.getElementById('ig-input');
+    const igDisplay = document.getElementById('ig-display');
+    const userInfo = document.getElementById('user-info');
 
-    // ใส่รายชื่อคณะลงใน Select
-    const facultySelect = document.getElementById('facultySelect');
-    Object.keys(kkuData).forEach(fac => {
-        let opt = document.createElement('option');
-        opt.value = fac; opt.text = fac;
-        facultySelect.add(opt);
+    let currentUser = null;
+
+    // เช็คว่าผู้ใช้ล็อกอินอยู่หรือเปล่า
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // ล็อกอินแล้ว -> ซ่อนหน้าล็อกอิน โชว์หน้าหลัก
+        currentUser = user;
+        loginSection.classList.add('hidden');
+        appSection.classList.remove('hidden');
+        userInfo.innerHTML = `<img src="${user.photoURL}" class="profile-pic"> <b>สวัสดี, ${user.displayName}</b>`;
+        loadIGData(); // โหลดข้อมูลมาโชว์
+      } else {
+        // ยังไม่ล็อกอิน -> โชว์หน้าล็อกอิน ซ่อนหน้าหลัก
+        currentUser = null;
+        loginSection.classList.remove('hidden');
+        appSection.classList.add('hidden');
+      }
     });
 
-    // --- ระบบ Suggestion ขณะพิมพ์สาขา ---
-    const majorInput = document.getElementById('majorInput');
-    const majorSuggestions = document.getElementById('majorSuggestions');
+    // ปุ่มล็อกอิน Google
+    googleLoginBtn.addEventListener('click', () => {
+      signInWithPopup(auth, provider).catch((error) => {
+        alert("ล็อกอินไม่สำเร็จ: " + error.message);
+      });
+    });
 
-    majorInput.addEventListener('input', () => {
-        const val = majorInput.value.trim();
-        const faculty = facultySelect.value;
-        majorSuggestions.innerHTML = "";
+    // ปุ่มออกจากระบบ
+    logoutBtn.addEventListener('click', () => {
+      signOut(auth).then(() => {
+        alert("ออกจากระบบแล้ว");
+      });
+    });
+
+    // ปุ่มบันทึกข้อมูล IG ลงฐานข้อมูล
+    saveBtn.addEventListener('click', async () => {
+      const igName = igInput.value.trim();
+      if (igName === "") {
+        alert("กรุณาพิมพ์ชื่อ IG ก่อนบันทึกครับ!");
+        return;
+      }
+      
+      try {
+        saveBtn.innerText = "กำลังบันทึก...";
+        await addDoc(collection(db, "instagrams"), {
+          igUsername: igName,
+          userName: currentUser.displayName,
+          userEmail: currentUser.email,
+          timestamp: serverTimestamp()
+        });
+        alert("บันทึกข้อมูลเรียบร้อย!");
+        igInput.value = "";
+        saveBtn.innerText = "บันทึก IG";
+        loadIGData(); // รีเฟรชข้อมูลใหม่
+      } catch (e) {
+        console.error("Error: ", e);
+        alert("บันทึกไม่สำเร็จ ลองดูสิทธิ์ใน Database อีกทีครับ");
+        saveBtn.innerText = "บันทึก IG";
+      }
+    });
+
+    // ฟังก์ชันดึงข้อมูล IG จากฐานข้อมูลมาโชว์
+    async function loadIGData() {
+      igDisplay.innerHTML = "กำลังโหลดข้อมูล...";
+      try {
+        // ดึงข้อมูลจาก collection ชื่อ 'instagrams'
+        const q = query(collection(db, "instagrams"), orderBy("timestamp", "desc"));
+        const querySnapshot = await getDocs(q);
         
-        if (val.length < 1) { majorSuggestions.classList.add('hidden'); return; }
-
-        const matches = kkuData[faculty].filter(m => m.includes(val));
-        if (matches.length > 0) {
-            majorSuggestions.classList.remove('hidden');
-            matches.forEach(m => {
-                const div = document.createElement('div');
-                div.className = "suggestion-item";
-                div.innerText = m;
-                div.onclick = () => { majorInput.value = m; majorSuggestions.classList.add('hidden'); };
-                majorSuggestions.appendChild(div);
-            });
-        } else {
-            majorSuggestions.classList.add('hidden');
+        igDisplay.innerHTML = ""; // ล้างข้อความกำลังโหลด
+        if (querySnapshot.empty) {
+          igDisplay.innerHTML = "<p>ยังไม่มีใครลง IG เลย เป็นคนแรกสิ!</p>";
+          return;
         }
-    });
-
-    // --- ระบบนับยอดวิว ---
-    async function updateViewCount() {
-        const viewRef = doc(db, "stats", "pageViews");
-        await setDoc(viewRef, { count: increment(1) }, { merge: true });
-        const snap = await getDoc(viewRef);
-        document.getElementById('viewCount').innerText = snap.data().count;
-    }
-    updateViewCount();
-
-    // --- ระบบค้นหาแบบ Fuzzy (พิมพ์ไป ขึ้นไป) ---
-    const searchInput = document.getElementById('searchInput');
-    const resultList = document.getElementById('resultList');
-
-    searchInput.addEventListener('input', async () => {
-        const keyword = searchInput.value.trim().toLowerCase();
-        if (keyword.length < 2) { resultList.innerHTML = ""; return; }
-
-        resultList.innerHTML = "<p style='text-align:center; font-size:12px;'>กำลังค้นหา...</p>";
-
-        const querySnapshot = await getDocs(collection(db, "instagrams"));
-        let foundCount = 0;
-        resultList.innerHTML = "";
 
         querySnapshot.forEach((doc) => {
-            const data = doc.data();
-            // เช็คว่า Keyword อยู่ใน คณะ หรือ สาขา หรือ IG หรือไม่
-            if (data.faculty.toLowerCase().includes(keyword) || 
-                data.major.toLowerCase().includes(keyword) || 
-                data.igUsername.toLowerCase().includes(keyword)) {
-                
-                foundCount++;
-                const item = document.createElement('div');
-                item.className = 'ig-item';
-                item.innerHTML = `
-                    <div>
-                        <div class="ig-name">@${data.igUsername}</div>
-                        <div class="ig-info">${data.faculty} | ${data.major}</div>
-                    </div>
-                    <a href="https://instagram.com/${data.igUsername}" target="_blank" class="ig-link">Visit</a>
-                `;
-                resultList.appendChild(item);
-            }
+          const data = doc.data();
+          const item = document.createElement("div");
+          item.className = "ig-item";
+          item.innerHTML = `<b>${data.userName}</b>: <a href="https://instagram.com/${data.igUsername}" target="_blank">@${data.igUsername}</a>`;
+          igDisplay.appendChild(item);
         });
-
-        if (foundCount === 0) {
-            resultList.innerHTML = "<p style='text-align:center; color:#888; font-size:14px;'>ไม่พบข้อมูลที่ตรงกัน 🥲</p>";
-        }
-    });
-
-    // --- ระบบ Auth & Save ---
-    onAuthStateChanged(auth, (user) => {
-        if (user) {
-            document.getElementById('authSection').classList.add('hidden');
-            document.getElementById('addIgSection').classList.remove('hidden');
-            document.getElementById('userEmailDisplay').innerText = user.email;
-        } else {
-            document.getElementById('authSection').classList.remove('hidden');
-            document.getElementById('addIgSection').classList.add('hidden');
-        }
-    });
-
-    document.getElementById('btnRegister').onclick = () => {
-        createUserWithEmailAndPassword(auth, email.value, password.value).catch(e => alert(e.message));
-    };
-    document.getElementById('btnLogin').onclick = () => {
-        signInWithEmailAndPassword(auth, email.value, password.value).catch(e => alert("อีเมลหรือรหัสผ่านผิด"));
-    };
-    document.getElementById('btnLogout').onclick = () => signOut(auth);
-
-    document.getElementById('btnSaveIg').onclick = async () => {
-        const user = auth.currentUser;
-        const ig = igUsername.value.replace(/@/g, '').trim();
-        if (!ig || !majorInput.value) return alert("กรุณากรอกข้อมูลให้ครบ");
-
-        await setDoc(doc(db, "instagrams", user.uid), {
-            igUsername: ig,
-            faculty: facultySelect.value,
-            major: majorInput.value,
-            uid: user.uid
-        });
-        alert("บันทึกข้อมูลแล้ว!");
-    };
-</script>
+      } catch (e) {
+        console.error("Error loading data: ", e);
+        igDisplay.innerHTML = "<p style='color:red;'>โหลดข้อมูลไม่สำเร็จ (อย่าลืมเช็ค Rules ใน Firestore)</p>";
+      }
+    }
+  </script>
 </body>
 </html>
